@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bundle",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "lunatic:joon_purse",
+    "count": 1
+  }
+}

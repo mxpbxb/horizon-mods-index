@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:book",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.lunatic.magic_broom_manual",
+      "color": "dark_purple",
+      "italic": true
+    },
+    "minecraft:enchantment_glint_override": true
+  },
+  "max_stack_size": 1
+}

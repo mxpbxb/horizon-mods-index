@@ -1,0 +1,16 @@
+{
+  "template": "minecraft:stick",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.lunatic.wall_passing_chisel",
+      "color": "blue"
+    },
+    "!minecraft:cooking_fuel": {},
+    "minecraft:max_damage": 100,
+    "minecraft:repairable": {
+      "items": "minecraft:gold_ingot"
+    },
+    "minecraft:break_sound": "minecraft:entity.item.break"
+  },
+  "max_stack_size": 1
+}

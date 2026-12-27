@@ -1,0 +1,852 @@
+{
+  "characters": [
+    {
+      "id": "lunatic:hakurei_reimu",
+      "spellbook": "reimu_spellbook.png",
+      "spellbook_name": "Youkai Extermination",
+      "name": "Hakurei Reimu",
+      "factions": "",
+      "race": "human,miko",
+      "faith": "hakurei",
+      "color": "red",
+      "size": 0.9,
+      "starting_items": [
+        {
+          "item": "lunatic:purification_rod",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "lunatic:yin_yang_orb_precision",
+          "min_count": 4,
+          "max_count": 12,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "lunatic:yin_yang_orb_homing",
+          "min_count": 4,
+          "max_count": 12,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "lunatic:yin_yang_orb_bouncing",
+          "min_count": 4,
+          "max_count": 12,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:kirisame_marisa",
+      "spellbook": "marisa_spellbook.png",
+      "spellbook_name": "Western Magic",
+      "name": "Kirisame Marisa",
+      "factions": "",
+      "race": "human,magician,western_magician",
+      "xp_mult": 2.0,
+      "color": "yellow",
+      "size": 0.8,
+      "starting_items": [
+        {
+          "item": "horizon_magic_brooms:broom_magic",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "passive_spells": {
+        "lunatic:broom_mastery": 3
+      },
+      "starting_spells": [
+        "lunatic:broom_mastery"
+      ]
+    },
+    {
+      "id": "lunatic:kazami_yuuka",
+      "name": "Kazami Yuuka",
+      "factions": "",
+      "race": "youkai",
+      "color": "dark_green",
+      "chest": "2.0",
+      "size": 1.0,
+      "starting_items": [
+        {
+          "item": "lunatic:yuuka_parasol",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:sunflower_uprising"
+      ]
+    },
+    {
+      "id": "lunatic:alice_margatroid",
+      "name": "Alice Margatroid",
+      "factions": "",
+      "race": "magician,youkai,puppeteer,former_human",
+      "xp_mult": 2.0,
+      "color": "gold",
+      "size": 0.9,
+      "starting_items": [],
+      "passive_spells": {
+        "lunatic:broom_mastery": 1
+      },
+      "starting_spells": [
+        "lunatic:broom_mastery"
+      ]
+    },
+    {
+      "id": "lunatic:daiyousei",
+      "name": "Daiyousei",
+      "factions": "",
+      "race": "fairy,flower_fairy,youkai",
+      "color": "green",
+      "size": 0.77,
+      "starting_items": [
+        {
+          "choices": [
+            "minecraft:poppy",
+            "minecraft:dandelion",
+            "minecraft:cornflower",
+            "minecraft:blue_orchid",
+            "minecraft:allium",
+            "minecraft:azure_bluet",
+            "minecraft:red_tulip",
+            "minecraft:orange_tulip",
+            "minecraft:white_tulip",
+            "minecraft:pink_tulip",
+            "minecraft:oxeye_daisy",
+            "minecraft:lily_of_the_valley",
+            "minecraft:peony",
+            "minecraft:rose_bush",
+            "minecraft:sunflower"
+          ],
+          "min_count": 1,
+          "max_count": 4,
+          "rolls": 3,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:cookie",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:rumia",
+      "name": "Rumia",
+      "factions": "",
+      "race": "youkai",
+      "vanilla_hunger": true,
+      "color": "red",
+      "size": 0.78,
+      "starting_items": [
+        {
+          "item": "minecraft:leather",
+          "min_count": 2,
+          "max_count": 4
+        },
+        {
+          "item": "minecraft:beef",
+          "min_count": 2,
+          "max_count": 4
+        },
+        {
+          "item": "minecraft:chicken",
+          "min_count": 2,
+          "max_count": 4
+        },
+        {
+          "item": "minecraft:feather",
+          "min_count": 2,
+          "max_count": 4
+        }
+      ],
+      "hunger": 30
+    },
+    {
+      "id": "lunatic:cirno",
+      "name": "Cirno",
+      "factions": "",
+      "race": "fairy,ice_fairy,youkai",
+      "color": "aqua",
+      "size": 0.75,
+      "starting_items": [
+        {
+          "choices": [
+            "minecraft:poppy",
+            "minecraft:dandelion",
+            "minecraft:cornflower",
+            "minecraft:blue_orchid",
+            "minecraft:allium",
+            "minecraft:azure_bluet",
+            "minecraft:red_tulip",
+            "minecraft:orange_tulip",
+            "minecraft:white_tulip",
+            "minecraft:pink_tulip",
+            "minecraft:oxeye_daisy",
+            "minecraft:lily_of_the_valley",
+            "minecraft:peony",
+            "minecraft:rose_bush",
+            "minecraft:sunflower"
+          ],
+          "min_count": 1,
+          "max_count": 4,
+          "rolls": 3,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:cookie",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:freezing_danmaku"
+      ]
+    },
+    {
+      "id": "lunatic:hong_meiling",
+      "name": "Hong Meiling",
+      "factions": "",
+      "race": "youkai",
+      "color": "dark_green",
+      "size": 0.95,
+      "chest": "1.5",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:koakuma",
+      "name": "Koakuma",
+      "factions": "",
+      "race": "youkai,devil,magician",
+      "xp_mult": 2.0,
+      "color": "red",
+      "size": 0.85,
+      "chest": "1.25",
+      "starting_items": [],
+      "passive_spells": {
+        "lunatic:broom_mastery": 1
+      },
+      "starting_spells": [
+        "lunatic:broom_mastery"
+      ]
+    },
+    {
+      "id": "lunatic:patchouli_knowledge",
+      "name": "Patchouli Knowledge",
+      "factions": "",
+      "race": "youkai,magician",
+      "xp_mult": 2.0,
+      "color": "light_purple",
+      "size": 0.9,
+      "chest": "1.85",
+      "starting_items": [
+        {
+          "item": "lunatic:patchouli_grimoire",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "passive_spells": {
+        "lunatic:broom_mastery": 1
+      },
+      "starting_spells": [
+        "lunatic:broom_mastery"
+      ]
+    },
+    {
+      "id": "lunatic:izayoi_sakuya",
+      "name": "Izayoi Sakuya",
+      "factions": "",
+      "race": "human",
+      "color": "gray",
+      "size": 0.95,
+      "chest": "1.15",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:remilia_scarlet",
+      "name": "Remilia Scarlet",
+      "factions": "",
+      "race": "vampire,youkai",
+      "color": "dark_red",
+      "size": 0.8,
+      "health": "16",
+      "starting_items": [],
+      "starting_spells": [
+        "lunatic:remilia_bat_transformation",
+        "lunatic:remilia_bat_cancel"
+      ]
+    },
+    {
+      "id": "lunatic:flandre_scarlet",
+      "name": "Flandre Scarlet",
+      "factions": "",
+      "race": "vampire,youkai",
+      "color": "red",
+      "size": 0.8,
+      "health": "16",
+      "starting_items": [],
+      "starting_spells": [
+        "lunatic:flandre_bat_transformation",
+        "lunatic:flandre_bat_cancel"
+      ]
+    },
+    {
+      "id": "lunatic:letty_whiterock",
+      "name": "Letty Whiterock",
+      "factions": "",
+      "race": "youkai,yuki_onna",
+      "color": "light_blue",
+      "size": 0.92,
+      "chest": "2.0",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:chen",
+      "name": "Chen",
+      "factions": "",
+      "race": "youkai,nekomata,shikigami",
+      "color": "green",
+      "size": 0.75,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:konpaku_youmu",
+      "name": "Konpaku Youmu",
+      "factions": "",
+      "race": "half_phantom",
+      "color": "green",
+      "size": 0.85,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:saigyouji_yuyuko",
+      "name": "Saigyouji Yuyuko",
+      "factions": "",
+      "race": "ghost",
+      "color": "light_purple",
+      "size": 0.95,
+      "chest": "2.0",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:yakumo_ran",
+      "name": "Yakumo Ran",
+      "factions": "",
+      "race": "shikigami,youkai",
+      "color": "yellow",
+      "size": 1.0,
+      "chest": "1.7",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:yakumo_yukari",
+      "name": "Yakumo Yukari",
+      "factions": "",
+      "race": "youkai",
+      "color": "#800080",
+      "size": 1.0,
+      "chest": "2.0",
+      "starting_items": [
+        {
+          "item": "thkaguyamod:gap_pearl",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:wriggle_nightbug",
+      "name": "Wriggle Nightbug",
+      "factions": "",
+      "race": "youkai,nightbug",
+      "color": "dark_green",
+      "size": 0.75,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:inaba_tewi",
+      "name": "Inaba Tewi",
+      "factions": "",
+      "race": "earth_rabbit,youkai",
+      "color": "light_purple",
+      "size": 0.8,
+      "starting_items": [
+        {
+          "item": "minecraft:carrot",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:charged_leap"
+      ]
+    },
+    {
+      "id": "lunatic:reisen_udongein_inaba",
+      "name": "Reisen Udongein Inaba",
+      "factions": "",
+      "race": "earth_rabbit,former_moon_rabbit",
+      "color": "dark_purple",
+      "size": 0.92,
+      "chest": "1.25",
+      "starting_items": [
+        {
+          "item": "thkaguyamod:reisen_gun",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:carrot",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:charged_leap"
+      ]
+    },
+    {
+      "id": "lunatic:yagokoro_eirin",
+      "name": "Yagokoro Eirin",
+      "factions": "",
+      "race": "hourai_immortal",
+      "hourai_immortal": true,
+      "color": "dark_blue",
+      "model": "slim",
+      "chest": "2.0",
+      "starting_items": [],
+      "starting_spells": [
+        "lunatic:group_heal"
+      ]
+    },
+    {
+      "id": "lunatic:houraisan_kaguya",
+      "hourai_immortal": true,
+      "name": "Houraisan Kaguya",
+      "factions": "",
+      "race": "hourai_immortal",
+      "color": "dark_purple",
+      "size": 0.9,
+      "chest": "1.4",
+      "starting_items": [
+        {
+          "item": "lunatic:hourai_elixir",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:fujiwara_no_mokou",
+      "hourai_immortal": true,
+      "name": "Fujiwara no Mokou",
+      "factions": "",
+      "race": "hourai_immortal",
+      "color": "red",
+      "size": 0.93,
+      "chest": "1.2",
+      "starting_items": [],
+      "starting_spells": [
+        "lunatic:fujiyama_volcano"
+      ]
+    },
+    {
+      "id": "lunatic:ibuki_suika",
+      "name": "Ibuki Suika",
+      "factions": "",
+      "race": "youkai,oni",
+      "vanilla_hunger": true,
+      "color": "gold",
+      "size": 0.82,
+      "starting_items": [
+        {
+          "item": "lunatic:ibuki_gourd",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:gigantification",
+        "lunatic:miniaturization"
+      ],
+      "hunger": 30
+    },
+    {
+      "id": "lunatic:shameimaru_aya",
+      "name": "Shameimaru Aya",
+      "factions": "",
+      "race": "youkai,tengu,crow_tengu",
+      "health": "16",
+      "color": "dark_red",
+      "size": 0.88,
+      "chest": "1.2",
+      "starting_items": [
+        {
+          "item": "minecraft:cooked_cod",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 2,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "lunatic:hauchiwa_fan",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:kawashiro_nitori",
+      "name": "Kawashiro Nitori",
+      "factions": "",
+      "race": "youkai,kappa",
+      "color": "aqua",
+      "size": 0.75,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:inubashiri_momiji",
+      "name": "Inubashiri Momiji",
+      "factions": "",
+      "race": "youkai,tengu,wolf_tengu",
+      "color": "white",
+      "size": 0.96,
+      "chest": "1.4",
+      "starting_items": [
+        {
+          "item": "thkaguyamod:momiji_scimitar",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:wolf_shield"
+      ]
+    },
+    {
+      "id": "lunatic:kochiya_sanae",
+      "name": "Kochiya Sanae",
+      "factions": "",
+      "race": "human,living_god,miko",
+      "faith": "moriya",
+      "color": "green",
+      "size": 0.9,
+      "chest": "1.6",
+      "starting_items": [
+        {
+          "item": "lunatic:miko_stick",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:moriya_suwako",
+      "name": "Moriya Suwako",
+      "factions": "",
+      "race": "god,lake_mountain_god",
+      "faith": "moriya",
+      "color": "yellow",
+      "size": 0.68
+    },
+    {
+      "id": "lunatic:nagae_iku",
+      "name": "Nagae Iku",
+      "factions": "",
+      "race": "youkai",
+      "color": "dark_purple",
+      "size": 0.95,
+      "chest": "1.6",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:hinanawi_tenshi",
+      "name": "Hinanawi Tenshi",
+      "factions": "",
+      "race": "celestial",
+      "color": "blue",
+      "size": 0.85,
+      "chest": "1.15",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:komeiji_satori",
+      "name": "Komeiji Satori",
+      "factions": "",
+      "race": "satori,youkai",
+      "color": "light_purple",
+      "size": 0.82,
+      "chest": "1.15",
+      "starting_items": [
+        {
+          "item": "thkaguyamod:third_eye",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:third_eye_sight"
+      ]
+    },
+    {
+      "id": "lunatic:komeiji_koishi",
+      "name": "Komeiji Koishi",
+      "factions": "",
+      "race": "satori,youkai",
+      "color": "green",
+      "size": 0.82,
+      "chest": "1.15",
+      "starting_items": [
+        {
+          "item": "lunatic:koishi_phone",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "lunatic:koishi_knife",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:reveal"
+      ]
+    },
+    {
+      "id": "lunatic:miyako_yoshika",
+      "name": "Miyako Yoshika",
+      "factions": "",
+      "race": "youkai,jiangshi",
+      "faith": "Taoist",
+      "color": "dark_blue",
+      "size": 0.85,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:kaku_seiga",
+      "name": "Kaku Seiga",
+      "factions": "",
+      "race": "youkai,hermit",
+      "faith": "Taoist",
+      "color": "blue",
+      "size": 0.92,
+      "chest": "1.8",
+      "starting_items": [
+        {
+          "item": "lunatic:wall_passing_chisel",
+          "count": 1,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": [
+        "lunatic:jiang_shi_danmaku"
+      ]
+    },
+    {
+      "id": "lunatic:ibaraki_kasen",
+      "name": "Ibaraki Kasen",
+      "factions": "",
+      "race": "youkai,oni,hermit",
+      "vanilla_hunger": true,
+      "color": "#ffc0cb",
+      "size": 0.94,
+      "chest": "1.8",
+      "starting_items": [],
+      "starting_spells": [],
+      "hunger": 30
+    },
+    {
+      "id": "lunatic:tatara_kogasa",
+      "name": "Tatara Kogasa",
+      "factions": "",
+      "race": "youkai,karakase_obake",
+      "color": "blue",
+      "size": 0.85,
+      "chest": "1.4"
+    },
+    {
+      "id": "lunatic:houjuu_nue",
+      "name": "Houjuu Nue",
+      "factions": "",
+      "race": "youkai",
+      "color": "dark_red",
+      "size": 0.9,
+      "chest": "1.2",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:minamitsu_murasa",
+      "name": "Minamitsu Murasa",
+      "factions": "",
+      "race": "ship_phantom,youkai",
+      "color": "dark_blue",
+      "size": 0.9,
+      "chest": "1.2",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:kijin_seija",
+      "name": "Kijin Seija",
+      "factions": "",
+      "race": "youkai,amanojaku",
+      "color": "white",
+      "size": 0.85,
+      "chest": "1.15",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:yorigami_shion",
+      "name": "Yorigami Shion",
+      "factions": "",
+      "race": "youkai,poverty_god",
+      "color": "dark_blue",
+      "size": 0.85,
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:yorigami_joon",
+      "name": "Yorigami Jo'on",
+      "factions": "",
+      "race": "youkai,pestilence_god",
+      "color": "gold",
+      "size": 0.88,
+      "chest": "1.9",
+      "starting_items": [
+        {
+          "item": "lunatic:joon_purse",
+          "count": 1
+        }
+      ],
+      "starting_spells": [
+        "lunatic:spend_wealth"
+      ]
+    },
+    {
+      "id": "lunatic:clownpiece",
+      "name": "Clownpiece",
+      "factions": "",
+      "race": "fairy,lampad_fairy,youkai",
+      "color": "dark_blue",
+      "size": 0.75,
+      "starting_items": [
+        {
+          "item": "lunatic:lampad_torch",
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        },
+        {
+          "item": "minecraft:cookie",
+          "count": 16,
+          "enchantments": {
+            "lunatic:soulbound": 1
+          }
+        }
+      ],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:junko",
+      "name": "Junko",
+      "factions": "",
+      "race": "divine_spirit",
+      "color": "#ffa500",
+      "size": 1.0,
+      "chest": "2.0",
+      "starting_items": [],
+      "starting_spells": []
+    },
+    {
+      "id": "lunatic:kudamaki_tsukasa",
+      "name": "Kudamaki Tsukasa",
+      "factions": "",
+      "race": "tube_fox,youkai",
+      "color": "#008080",
+      "size": 0.88,
+      "chest": "1.2",
+      "starting_items": [],
+      "starting_spells": [
+        "lunatic:lucky_rush"
+      ]
+    }
+  ]
+}

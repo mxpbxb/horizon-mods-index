@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:bundle",
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.lunatic.joon_purse"
+    },
+    "minecraft:lore": [
+      {
+        "text": "Spend Wealth spends only what is in it",
+        "color": "gray",
+        "italic": false
+      },
+      {
+        "text": "Sneak and use: everything but what is in it",
+        "color": "gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 1
+}

@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "max_stack_size": 1,
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.lunatic.hourai_elixir"
+    },
+    "minecraft:lore": [
+      {
+        "text": "Kaguya only: 5 seconds untouchable",
+        "color": "gray",
+        "italic": false
+      },
+      {
+        "text": "Recharges in 10 minutes",
+        "color": "gray",
+        "italic": false
+      }
+    ]
+  }
+}

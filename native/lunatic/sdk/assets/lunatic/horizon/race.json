@@ -1,0 +1,162 @@
+{
+  "celestial": {
+    "name": "Celestial",
+    "color": "#FFFF55"
+  },
+  "crow_tengu": {
+    "name": "Crow Tengu",
+    "color": "#555555"
+  },
+  "devil": {
+    "name": "Devil",
+    "color": "#AA0000"
+  },
+  "divine_spirit": {
+    "name": "Divine Spirit",
+    "color": "#FFFF55"
+  },
+  "earth_rabbit": {
+    "name": "Earth Rabbit",
+    "color": "#AA55FF"
+  },
+  "fairy": {
+    "name": "Fairy",
+    "color": "#55FF55"
+  },
+  "flower_fairy": {
+    "name": "Flower Fairy",
+    "color": "#FF55FF"
+  },
+  "former_human": {
+    "name": "Former Human",
+    "color": "#AAAAAA"
+  },
+  "former_moon_rabbit": {
+    "name": "Former Moon Rabbit",
+    "color": "#FF55FF"
+  },
+  "ghost": {
+    "name": "Ghost",
+    "color": "#FFFFFF"
+  },
+  "god": {
+    "name": "God",
+    "color": "#FFAA00"
+  },
+  "half_phantom": {
+    "name": "Half Phantom",
+    "color": "#FFFFFF"
+  },
+  "hermit": {
+    "name": "Hermit",
+    "color": "#55FFFF"
+  },
+  "hourai_immortal": {
+    "name": "Hourai Immortal",
+    "color": "#FF5555"
+  },
+  "human": {
+    "name": "Human",
+    "color": "#FFFFFF"
+  },
+  "ice_fairy": {
+    "name": "Ice Fairy",
+    "color": "#55FFFF"
+  },
+  "jiangshi": {
+    "name": "Jiangshi",
+    "color": "#5555FF"
+  },
+  "kappa": {
+    "name": "Kappa",
+    "color": "#55FFFF"
+  },
+  "karakase_obake": {
+    "name": "Karakase Obake",
+    "color": "#AA55FF"
+  },
+  "lake_mountain_god": {
+    "name": "Lake Mountain God",
+    "color": "#55FF55"
+  },
+  "lampad_fairy": {
+    "name": "Lampad Fairy",
+    "color": "#FF5555"
+  },
+  "living_god": {
+    "name": "Living God",
+    "color": "#55FF55"
+  },
+  "magician": {
+    "name": "Magician",
+    "color": "#AA00AA"
+  },
+  "miko": {
+    "name": "Miko",
+    "color": "#FF5555"
+  },
+  "nekomata": {
+    "name": "Nekomata",
+    "color": "#FFAA00"
+  },
+  "nightbug": {
+    "name": "Nightbug",
+    "color": "#00AA00"
+  },
+  "oni": {
+    "name": "Oni",
+    "color": "#FFAA00"
+  },
+  "pestilence_god": {
+    "name": "Pestilence God",
+    "color": "#FFAA00"
+  },
+  "poverty_god": {
+    "name": "Poverty God",
+    "color": "#5555FF"
+  },
+  "puppeteer": {
+    "name": "Puppeteer",
+    "color": "#FFAA00"
+  },
+  "satori": {
+    "name": "Satori",
+    "color": "#FF55FF"
+  },
+  "shikigami": {
+    "name": "Shikigami",
+    "color": "#FFAA00"
+  },
+  "ship_phantom": {
+    "name": "Ship Phantom",
+    "color": "#55FFFF"
+  },
+  "tengu": {
+    "name": "Tengu",
+    "color": "#AAAAAA"
+  },
+  "tube_fox": {
+    "name": "Tube Fox",
+    "color": "#FFAA00"
+  },
+  "vampire": {
+    "name": "Vampire",
+    "color": "#AA0000"
+  },
+  "western_magician": {
+    "name": "Western Magician",
+    "color": "#FFAA00"
+  },
+  "wolf_tengu": {
+    "name": "Wolf Tengu",
+    "color": "#AAAAAA"
+  },
+  "youkai": {
+    "name": "Youkai",
+    "color": "#AA55FF"
+  },
+  "yuki_onna": {
+    "name": "Yuki Onna",
+    "color": "#55FFFF"
+  }
+}

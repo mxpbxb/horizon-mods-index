@@ -1,0 +1,29 @@
+{
+  "template": "minecraft:paper",
+  "max_stack_size": 1,
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.lunatic.patchouli_grimoire"
+    },
+    "minecraft:lore": [
+      {
+        "text": "Patchouli only",
+        "color": "gray",
+        "italic": false
+      },
+      {
+        "text": "Use: fire danmaku",
+        "color": "gray",
+        "italic": false
+      },
+      {
+        "text": "Sneak and use: a weakened spell card at random, paid in PE; one a minute",
+        "color": "gray",
+        "italic": false
+      }
+    ],
+    "minecraft:enchantable": {
+      "value": 15
+    }
+  }
+}

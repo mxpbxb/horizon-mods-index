@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "gourd": "lunatic:item/ibuki_gourd_3d",
+    "particle": "#gourd"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -155,
+        -12
+      ],
+      "translation": [
+        -3,
+        4,
+        -1
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -155,
+        -12
+      ],
+      "translation": [
+        -3,
+        4,
+        -1
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ]
+    }
+  },
+  "loader": "neoforge:obj",
+  "model": "lunatic:models/obj/ibuki_gourd.obj",
+  "flip_v": true,
+  "shade_quads": true
+}

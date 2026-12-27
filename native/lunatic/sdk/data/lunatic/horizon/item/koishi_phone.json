@@ -1,0 +1,17 @@
+{
+  "template": "minecraft:paper",
+  "components": {
+    "minecraft:max_damage": 250,
+    "minecraft:damage": 0,
+    "minecraft:item_name": {
+      "translate": "item.lunatic.koishi_phone",
+      "color": "green",
+      "italic": false
+    },
+    "minecraft:repairable": {
+      "items": "minecraft:slime_ball"
+    },
+    "minecraft:break_sound": "minecraft:entity.item.break"
+  },
+  "max_stack_size": 1
+}

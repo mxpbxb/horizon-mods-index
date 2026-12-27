@@ -1,0 +1,66 @@
+{
+  "chireiden": {
+    "name": "Chireiden",
+    "color": "#FF55FF"
+  },
+  "crow_tengu": {
+    "name": "Crow Tengu",
+    "color": "#AA0000"
+  },
+  "dragon_palace": {
+    "name": "Dragon Palace",
+    "color": "#AA00AA"
+  },
+  "eientei": {
+    "name": "Eientei",
+    "color": "#AA00AA"
+  },
+  "genbu_ravine": {
+    "name": "Genbu Ravine",
+    "color": "#55FFFF"
+  },
+  "hakurei_shrine": {
+    "name": "Hakurei Shrine",
+    "color": "#FF5555"
+  },
+  "hinanawi_clan": {
+    "name": "Hinanawi Clan",
+    "color": "#5555FF"
+  },
+  "mayohiga": {
+    "name": "Mayohiga",
+    "color": "#800080"
+  },
+  "moriya_shrine": {
+    "name": "Moriya Shrine",
+    "color": "#55FF55"
+  },
+  "myouren_temple": {
+    "name": "Myouren Temple",
+    "color": "#FFAA00"
+  },
+  "netherworld": {
+    "name": "Netherworld",
+    "color": "#FF55FF"
+  },
+  "scarlet_devil_mansion": {
+    "name": "Scarlet Devil Mansion",
+    "color": "#AA0000"
+  },
+  "taoists": {
+    "name": "Taoists",
+    "color": "#5555FF"
+  },
+  "team_9": {
+    "name": "Team 9",
+    "color": "#55FFFF"
+  },
+  "tengu": {
+    "name": "Tengu",
+    "color": "#FFFFFF"
+  },
+  "wolf_tengu": {
+    "name": "Wolf Tengu",
+    "color": "#FFFFFF"
+  }
+}

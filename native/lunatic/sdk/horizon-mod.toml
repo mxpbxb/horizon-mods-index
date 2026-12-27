@@ -1,0 +1,1502 @@
+id = "lunatic"
+name = "Lunatic"
+version = "0.14.12"
+description = "Content from the Lunatic Luanti game, brought to Horizon. Adds Lunatic's items, yin-yang orb weapons and selectable characters."
+authors = ["eltanschauung"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = ["curios"]
+
+[dependencies]
+custom_books_api = "^0.1"
+
+[native]
+game = "26.3"
+horizon = "1db5e591ac6d5dad91bd32cc7050ce58fddbaa31"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.module]]
+id = "visuals"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_visuals"
+source = "src/mixins/visuals.rs"
+
+[[native.mixin]]
+id = "colored-orb-lights"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_visuals"
+helper = "src/mixins/visual-hook.rs"
+bindings = [
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="lights",ty="&mut Vec<mod_api::ColoredLight>",value="&mut *lights"},
+]
+
+[[native.module]]
+id = "game"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_orbs"
+source = "src/mixins/runtime.rs"
+
+[[native.module]]
+id = "yuuka"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_yuuka"
+source = "src/mixins/yuuka.rs"
+
+[[native.module]]
+id = "yuuka-flight"
+file = "crates/horizon-client/src/projectiles.rs"
+name = "lunatic_yuuka"
+source = "src/mixins/yuuka-flight.rs"
+visibility = "pub"
+
+[[native.module]]
+id = "motion"
+file = "crates/horizon-client/src/projectiles.rs"
+name = "lunatic_motion"
+source = "src/mixins/motion.rs"
+visibility = "pub"
+
+[[native.mixin]]
+id = "flight"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::projectiles::Projectile::native_tick_override"
+helper = "src/mixins/flight.rs"
+bindings = [
+ {name="projectile",ty="&mut Projectile",value="&mut *self"},
+ {name="world",ty="&dyn ProjectileWorld",value="_world"},
+]
+
+[[native.mixin]]
+id = "lampad-remote-flight"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::remote_projectiles::native_remote_projectile_override"
+helper = "src/mixins/lampad-remote.rs"
+bindings = [
+ {name="p",ty="&mut horizon_client::projectiles::Projectile",value="&mut *_projectile"},
+ {name="world",ty="&dyn horizon_client::projectiles::ProjectileWorld",value="_world"},
+]
+
+[[native.mixin]]
+id = "fire-click"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::remote::interaction_actions::Game::remote_start_attack"
+helper = "src/mixins/attack.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "held-attack"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::remote::interaction_actions::Game::remote_continue_attack"
+helper = "src/mixins/continue.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "ammo-cycle"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::native_hooks::use_item_hand::Game::use_item_in_hand"
+helper = "src/mixins/cycle.rs"
+bindings = [
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+]
+
+[[native.mixin]]
+id = "ammo-cycle-block"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::native_hooks::Game::use_item_on_block"
+helper = "src/mixins/cycle-block.rs"
+bindings = [
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="stack",ty="Option<&ItemStack>",value="stack"},
+ {name="phase",ty="mod_api::UsePhase",value="phase"},
+]
+
+[[native.mixin]]
+id = "network"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_server_tick"
+helper = "src/mixins/network.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "tick-pre"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_level_tick_pre"
+helper = "src/mixins/pre.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "tick-post"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_level_tick_post"
+helper = "src/mixins/post.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "stop"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_server_stopping"
+helper = "src/mixins/stop.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "spatial-sounds"
+kind = "HEAD"
+target = "horizon_client::game::lan_particles::Game::flush_native_sounds"
+helper = "src/mixins/sounds.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "inventory-name-colors"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_tooltip"
+helper = "src/mixins/tooltip.rs"
+bindings = [
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+ {name="lines",ty="&mut Vec<(Text,u32)>",value="&mut *lines"},
+]
+
+[[native.module]]
+id = "effects"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_effects"
+source = "src/mixins/effects.rs"
+
+[[native.module]]
+id = "particle-factory"
+file = "crates/horizon-client-render/src/particles/native_particles.rs"
+name = "lunatic_particles"
+source = "src/mixins/particle-factory.rs"
+visibility = "pub"
+
+[[native.mixin]]
+id = "particle-tick"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::particles::native_particles::tick"
+helper = "src/mixins/particle-tick.rs"
+bindings = [{name="p",ty="&mut crate::particles::Particle",value="&mut *_particle"}]
+
+[[native.mixin]]
+id = "particle-light"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::particles::native_particles::light"
+helper = "src/mixins/particle-light.rs"
+bindings = [
+ {name="p",ty="&crate::particles::Particle",value="_particle"},
+ {name="sky",ty="u32",value="_sky"},
+ {name="block",ty="u32",value="_block"},
+]
+
+[[native.mixin]]
+id = "receive-effects"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::client_tick_post::Game::native_client_tick_post"
+helper = "src/mixins/receive-effects.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.module]]
+id = "races"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_races"
+source = "src/mixins/races.rs"
+
+[[native.module]]
+id = "fairy-motion"
+file = "crates/horizon-client/src/motion/native_motion.rs"
+name = "lunatic_fairy"
+source = "src/mixins/fairy-motion.rs"
+visibility = "pub"
+
+[[native.mixin]]
+id = "fairy-predicted-input"
+kind = "HEAD"
+target = "horizon_client_lib::motion::native_motion::player_input"
+helper = "src/mixins/fairy-step.rs"
+bindings = [
+ {name="world",ty="&mut crate::motion::MotionWorld<'_, '_, '_>",value="&mut *_world"},
+ {name="jump",ty="bool",value="_jumping"},
+]
+
+[[native.mixin]]
+id = "character-body-before-input"
+kind = "HEAD"
+target = "horizon_client::game::Game::sync_player_body"
+helper = "src/mixins/race-body.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "fairy-server-input"
+kind = "HEAD"
+target = "horizon_client::game::lan_actions::guest_body::Game::guest_server_tick"
+helper = "src/mixins/race-guest.rs"
+bindings = [
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="conn",ty="u32",value="conn"},
+]
+
+[[native.mixin]]
+id = "races-server-tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_player_tick_post"
+helper = "src/mixins/race-tick.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "fairy-server-gravity"
+kind = "HEAD"
+target = "horizon_client_lib::motion::native_motion::server_travel"
+helper = "src/mixins/fairy-gravity.rs"
+bindings = [{name="world",ty="&mut crate::motion::MotionWorld<'_, '_, '_>",value="&mut *_world"}]
+
+[[native.mixin]]
+id = "orb-spin"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::super::Game::native_projectile_item_pose"
+helper = "src/mixins/orb-spin.rs"
+bindings = [
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="p",ty="&horizon_client::projectiles::Projectile",value="projectile"},
+ {name="partial",ty="f64",value="partial"},
+ {name="pose",ty="&mut glam::Mat4",value="&mut *pose"},
+]
+
+[[native.mixin]]
+id = "orb-fullbright"
+kind = "RETURN"
+target = "horizon_client::game::item_draw::Game::resolve_item_in_hand"
+helper = "src/mixins/orb-fullbright.rs"
+bindings = [
+ {name="state",ty="ItemRenderState",value="$value"},
+ {name="stack",ty="&ItemStack",value="stack"},
+]
+
+[[native.mixin]]
+id = "orb-cooldown"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::super::Game::native_projectile_damage_cooldown"
+helper = "src/mixins/orb-cooldown.rs"
+bindings = [
+ {name="p",ty="&horizon_client::projectiles::Projectile",value="projectile"},
+ {name="bypass",ty="&mut bool",value="&mut *bypass"},
+]
+
+[[native.module]]
+id="lampad-game"
+file="crates/horizon-client/src/game.rs"
+name="lampad"
+source="src/mixins/lampad.rs"
+
+[[native.module]]
+id="lampad-motion"
+file="crates/horizon-client/src/projectiles.rs"
+name="lampad_motion"
+source="src/mixins/lampad-motion.rs"
+visibility="pub"
+
+[[native.mixin]]
+id="lampad-particles"
+kind="HEAD"
+cancellable=true
+target="horizon_client_render::particles::native_particles::make"
+helper="src/mixins/lampad-particle.rs"
+bindings=[
+ {name="o",ty="&ParticleOptions",value="_options"},
+ {name="p",ty="[f64; 3]",value="_pos"},
+ {name="v",ty="[f64; 3]",value="_velocity"},
+]
+
+[[native.mixin]]
+id="crow-tengu-glider"
+kind="HEAD"
+cancellable=true
+target="horizon_client::game::held_items::Game::glider_worn"
+helper="src/mixins/crow-glider.rs"
+bindings=[{name="game",ty="&crate::game::Game<'_>",value="&*self"}]
+
+[[native.mixin]]
+id="crow-tengu-glider-wear"
+kind="HEAD"
+cancellable=true
+target="horizon_client::game::held_items::Game::wear_glider"
+helper="src/mixins/crow-wear.rs"
+bindings=[{name="game",ty="&crate::game::Game<'_>",value="&*self"}]
+
+[[native.module]]
+id="crow-physics"
+file="crates/horizon-client/src/motion/native_motion.rs"
+name="lunatic_crow_physics"
+visibility="pub"
+source="src/mixins/crow-physics.rs"
+
+[[native.mixin]]
+id="crow-lift"
+kind="RETURN"
+target="horizon_client_lib::motion::native_motion::glide_gravity"
+helper="src/mixins/crow-lift.rs"
+bindings=[
+ {name="gravity",ty="f64",value="$value"},
+ {name="world",ty="&crate::motion::MotionWorld<'_, '_, '_>",value="_world"},
+]
+
+[[native.mixin]]
+id="crow-drag"
+kind="RETURN"
+target="horizon_client_lib::motion::native_motion::glide_velocity"
+helper="src/mixins/crow-drag.rs"
+bindings=[
+ {name="value",ty="Vec3",value="$value"},
+ {name="world",ty="&crate::motion::MotionWorld<'_, '_, '_>",value="_world"},
+]
+
+[[native.mixin]]
+id="crow-armor-equipment"
+kind="HEAD"
+target="horizon_client::game::enchant_effects::Game::apply_enchantment_attributes"
+helper="src/mixins/crow-equipment.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id="oni-melee-knockback"
+kind="HEAD"
+cancellable=true
+target="horizon_client::game::enchant_effects::Game::extra_knockback"
+helper="src/mixins/oni-knockback.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="target_kind",ty="&str",value="target_kind"},
+ {name="scale",ty="f32",value="scale"},
+]
+
+[[native.mixin]]
+id="gourd-finish-drinking"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_living_entity_use_item_finish"
+helper="src/mixins/gourd-finish.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+ {name="result",ty="&mut Option<ItemStack>",value="&mut *result"},
+ {name="hand",ty="horizon_client::first_person::Hand",value="hand"},
+]
+
+[[native.mixin]]
+id="gourd-random-oni"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_consume_effect"
+helper="src/mixins/gourd-effect.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="kind",ty="&str",value="kind"},
+]
+
+[[native.mixin]]
+id="oni-before-expiry"
+kind="HEAD"
+target="horizon_client::game::potions::Game::tick_mob_effects"
+helper="src/mixins/oni-before-expiry.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id="oni-after-expiry"
+kind="HEAD"
+target="horizon_client::game::potions::Game::apply_effect_status"
+helper="src/mixins/oni-after-expiry.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id="drunk-vanilla-effects"
+kind="HEAD"
+cancellable=true
+target="horizon_client_render::effects::PlayerEffects::native_effect_index"
+helper="src/mixins/drunk-effects.rs"
+bindings=[
+ {name="effects",ty="&PlayerEffects",value="&*self"},
+ {name="id",ty="&str",value="_id"},
+]
+
+[[native.module]]
+id="melee-traits"
+file="crates/horizon-client/src/game.rs"
+name="lunatic_melee"
+source="src/mixins/melee.rs"
+
+[[native.mixin]]
+id="melee-strength"
+kind="RETURN"
+target="horizon_client::game::hand::Game::attack_damage"
+helper="src/mixins/melee-damage.rs"
+bindings=[{name="value",ty="f32",value="$value"},{name="game",ty="&crate::game::Game<'_>",value="&*self"}]
+
+[[native.mixin]]
+id="punch-explosion"
+kind="HEAD"
+target="horizon_client::game::mace::Game::weapon_hit"
+helper="src/mixins/punch-effects.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},{name="index",ty="usize",value="index"}]
+
+[[native.mixin]]
+id="parasol-inventory"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_inventory_tick"
+helper="src/mixins/parasol-inventory.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},{name="slot",ty="i32",value="slot"}]
+
+[[native.mixin]]
+id="oni-application-sound"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_mob_effect_added"
+helper="src/mixins/oni-application.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},{name="effect",ty="mod_api::EffectKey",value="effect"},{name="entity",ty="Option<i32>",value="entity"}]
+
+[[native.mixin]]
+id="oni-fov"
+kind="HEAD"
+target="horizon_client::game::native_hooks::compute_fov_modifier::Game::native_compute_fov_modifier"
+helper="src/mixins/oni-fov.rs"
+bindings=[{name="game",ty="&crate::game::Game<'_>",value="&*self"},{name="player",ty="&horizon_client::camera::FovPlayer",value="player"},{name="base",ty="f32",value="base"},{name="modifier",ty="&mut f32",value="&mut *modifier"}]
+
+[[native.module]]
+id="parasol-float"
+file="crates/horizon-client/src/game.rs"
+name="lunatic_parasol"
+source="src/mixins/parasol-float.rs"
+
+[[native.mixin]]
+id="custom-default-heart-icons"
+kind="HEAD"
+target="horizon_client_render::hud::HudAtlas::pack_pixels"
+helper="src/mixins/heart-icons.rs"
+bindings=[{name="atlas",ty="&mut HudAtlas",value="&mut *self"}]
+
+[[native.module]]
+id="confirmed-join-identity"
+file="crates/horizon-client/src/game/network/character_sync.rs"
+name="lunatic_join_identity"
+source="src/mixins/join-identity.rs"
+
+[[native.module]]
+id="gourd"
+file="crates/horizon-client/src/game.rs"
+name="lunatic_gourd"
+source="src/mixins/gourd.rs"
+
+[[native.module]]
+id="gourd-motion"
+file="crates/horizon-client/src/projectiles.rs"
+name="gourd_motion"
+source="src/mixins/gourd-motion.rs"
+visibility="pub"
+
+[[native.mixin]]
+id="gourd-rope"
+kind="HEAD"
+target="horizon_client::game::native_visuals::Game::native_frame_visuals"
+helper="src/mixins/gourd-lines.rs"
+bindings=[{name="game",ty="&crate::game::Game<'_>",value="&*self"},{name="alpha",ty="f64",value="alpha"},{name="lines",ty="&mut Vec<gizmos::Line>",value="&mut *lines"}]
+
+[[native.mixin]]
+id="gourd-model-property"
+kind="HEAD"
+cancellable=true
+target="horizon_client::game::item_draw::<Env as ItemEnv>::item_model_property"
+helper="src/mixins/gourd-property.rs"
+bindings=[{name="env",ty="&Env<'_, '_>",value="&*self"},{name="property",ty="&str",value="property"}]
+
+[[native.mixin]]
+id="gourd-capsule-bounds"
+kind="RETURN"
+target="horizon_client_lib::projectiles::Projectile::bounds"
+helper="src/mixins/gourd-bounds.rs"
+bindings=[{name="value",ty="Aabb",value="$value"},{name="p",ty="&Projectile",value="&*self"}]
+
+[[native.mixin]]
+id = "bushy-bamboo-worldgen"
+kind = "HEAD"
+target = "horizon_world::worldgen::native_terrain::registry_defaults"
+helper = "src/mixins/bamboo-worldgen.rs"
+bindings = [
+ {name="overrides",ty="&WorldgenOverrides",value="_overrides"},
+ {name="bundle",ty="&str",value="_bundle"},
+ {name="base",ty="&mut BTreeMap<String,String>",value="&mut *_base"},
+]
+
+[[native.mixin]]
+id = "gourd-posed-right-hand"
+kind = "HEAD"
+target = "horizon_client::game::mob_blocks::Game::held_item_geometry"
+helper = "src/mixins/gourd-render-hand.rs"
+bindings = [
+ {name="game",ty="&crate::game::Game<'_>",value="self"},
+ {name="mob",ty="&horizon_client::mobs::Mob",value="mob"},
+ {name="camera",ty="glam::DVec3",value="camera"},
+ {name="alpha",ty="f64",value="alpha"},
+]
+
+[[native.module]]
+id = "chest-render"
+file = "crates/horizon-client/src/mobs/render.rs"
+name = "lunatic_chest"
+source = "src/mixins/chest.rs"
+visibility = "pub"
+
+[[native.mixin]]
+id = "character-chest-layer"
+kind = "HEAD"
+target = "horizon_client_lib::mobs::render::render_character_details"
+helper = "src/mixins/chest-render.rs"
+bindings = [
+ {name="m",ty="&crate::mobs::Mob",value="m"},
+ {name="alpha",ty="f32",value="alpha"},
+ {name="base",ty="glam::Mat4",value="base"},
+ {name="atlas",ty="crate::mobs::render::Atlas<'_>",value="atlas"},
+ {name="light",ty="u32",value="light"},
+ {name="data",ty="&crate::mobs::MobData",value="data"},
+ {name="paint",ty="Option<u32>",value="paint"},
+ {name="out",ty="&mut Vec<crate::mesher::Vertex>",value="&mut *out"},
+]
+
+[[native.mixin]]
+id = "character-chest-preview"
+kind = "RETURN"
+target = "horizon_client_lib::characters::Character::presentation_model"
+helper = "src/mixins/chest-preview.rs"
+bindings = [
+ {name="value",ty="Option<crate::mobs::Part>",value="$value"},
+ {name="character",ty="&crate::characters::Character",value="self"},
+ {name="model",ty="&crate::mobs::Part",value="_model"},
+ {name="slim",ty="bool",value="_slim"},
+]
+
+[[native.mixin]]
+id = "bushy-bamboo-dynamic-shape"
+kind = "HEAD"
+cancellable = true
+target = "horizon_world::dynamic_support::DynamicSupport::from_state"
+helper = "src/mixins/bamboo-shape.rs"
+bindings = [{name="state",ty="&crate::chunk::BlockState",value="state"}]
+
+[[native.mixin]]
+id="gourd-use-start"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_living_entity_use_item_start"
+helper="src/mixins/gourd-use-start.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+ {name="entity",ty="Option<i32>",value="entity"},
+ {name="canceled",ty="&mut bool",value="&mut *canceled"},
+]
+
+[[native.module]]
+id="koishi"
+file="crates/horizon-client/src/game.rs"
+name="koishi"
+source="src/mixins/koishi.rs"
+[[native.module]]
+id="koishi_policy"
+file="crates/horizon-client/src/game.rs"
+name="koishi_policy"
+source="src/mixins/koishi-policy.rs"
+
+[[native.mixin]]
+id="koishi-opacity"
+kind="RETURN"
+target="horizon_client::game::player_presentation::Game::player_presentation_opacity"
+helper="src/mixins/koishi-opacity.rs"
+bindings=[
+ {name="value",ty="f32",value="$value"},
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="m",ty="&Mob",value="_mob"},
+ {name="camera",ty="glam::DVec3",value="_camera"}
+]
+
+[[native.mixin]]
+id="koishi-senses"
+kind="RETURN"
+target="horizon_client::game::player_presentation::Game::player_sensory_visible"
+helper="src/mixins/koishi-senses.rs"
+bindings=[
+ {name="value",ty="bool",value="$value"},
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="uuid",ty="u128",value="_uuid"}
+]
+
+[[native.mixin]]
+id="koishi-mob-hit"
+kind="HEAD"
+target="horizon_client::game::mace::Game::weapon_hit"
+helper="src/mixins/koishi-mob-hit.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="index",ty="usize",value="index"}
+]
+
+[[native.mixin]]
+id="koishi-player-hit"
+kind="HEAD"
+target="horizon_client::game::mace::Game::accepted_player_melee"
+helper="src/mixins/koishi-player-hit.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="id",ty="u32",value="_id"}
+]
+
+[[native.mixin]]
+id="koishi-bleed"
+kind="HEAD"
+target="horizon_client::game::potions::Game::mod_effect_tick"
+helper="src/mixins/koishi-bleed.rs"
+bindings=[
+ {name="game",ty="&crate::game::Game<'_>",value="&*self"},
+ {name="effect",ty="mod_api::EffectKey",value="effect"},
+ {name="id",ty="Option<i32>",value="entity"},
+ {name="ticks",ty="i32",value="tick_count"},
+]
+
+[[native.mixin]]
+id="koishi-post"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_level_tick_post"
+helper="src/mixins/koishi-post.rs"
+bindings=[
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+]
+
+[[native.mixin]]
+id="soulbound-foil"
+kind="HEAD"
+cancellable=true
+target="horizon_items::item_data::ItemStack::has_foil"
+helper="src/mixins/soulbound-foil.rs"
+bindings=[{name="stack",ty="&ItemStack",value="self"}]
+
+[[native.module]]
+id="soulbound-assets-json"
+file="crates/horizon-assets/src/lib.rs"
+name="json"
+source="src/mixins/assets-json.rs"
+
+[[native.mixin]]
+id="soulbound-model-foil"
+kind="HEAD"
+cancellable=true
+target="horizon_assets::item_model::native_model::foil"
+helper="src/mixins/soulbound-model-foil.rs"
+bindings=[{name="components",ty="&ComponentsView<'_>",value="_components"}]
+
+[[native.mixin]]
+id="gourd-disconnect"
+kind="HEAD"
+target="horizon_client::game::native_hooks::client_services::Game::native_client_disconnecting"
+helper="src/mixins/gourd-disconnect.rs"
+bindings=[{name="game",ty="&crate::game::Game<'_>",value="&*self"}]
+
+[[native.mixin]]
+id="gourd-login"
+kind="HEAD"
+target="horizon_client::game::native_hooks::client_player_logging_in::Game::native_client_player_logging_in"
+helper="src/mixins/gourd-login.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id="gourd-logout"
+kind="HEAD"
+target="horizon_client::game::native_hooks::base::Game::native_player_logged_out"
+helper="src/mixins/gourd-logout.rs"
+bindings=[{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},{name="player",ty="u128",value="player"}]
+
+[[native.module]]
+id = "weapon-definitions"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_weapons"
+source = "src/mixins/weapons.rs"
+
+[[native.module]]
+id = "game-motion"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_projectile_motion"
+source = "src/mixins/motion.rs"
+
+[[native.module]]
+id = "game-lampad-motion"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_lampad_motion"
+source = "src/mixins/lampad-motion.rs"
+
+[[native.module]]
+id = "game-gourd-motion"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_gourd_motion"
+source = "src/mixins/gourd-motion.rs"
+
+[[native.module]]
+id = "game-yuuka-flight"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_yuuka_flight"
+source = "src/mixins/yuuka-flight.rs"
+
+[[native.module]]
+id = "game-fairy-motion"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_fairy_motion"
+source = "src/mixins/fairy-motion.rs"
+
+[[native.module]]
+id = "game-particle-factory"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_particle_factory"
+source = "src/mixins/particle-factory.rs"
+
+[[native.module]]
+id = "game-parasol"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_parasol_item"
+source = "src/mixins/parasol.rs"
+
+[[native.mixin]]
+id = "character-locator-colors"
+kind = "HEAD"
+target = "horizon_client::game::lan_waypoints::Game::lan_update_waypoints"
+helper = "src/mixins/locator-colors.rs"
+bindings = [{ name = "game", ty = "&mut crate::game::Game<'_>", value = "self" }]
+
+[[native.module]]
+id = "seiga-chisel"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_chisel"
+source = "src/mixins/chisel.rs"
+
+[[native.mixin]]
+id = "seiga-held-chisel"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::native_hooks::Game::use_item_on_block"
+helper = "src/mixins/chisel-held.rs"
+bindings = [
+    {name="game",ty="&mut Game<'_>",value="&mut *self"},
+    {name="hit",ty="&crate::game::Hit",value="hit"},
+    {name="hand",ty="Hand",value="hand"},
+    {name="stack",ty="Option<&ItemStack>",value="stack"},
+    {name="phase",ty="UsePhase",value="phase"},
+]
+
+[[native.mixin]]
+id = "seiga-head-chisel-remote"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::remote::Game::remote_use_hands"
+selector = "self.remote_use_item(Hand::Off)"
+ordinal = 0
+require = 1
+helper = "src/mixins/chisel-remote.rs"
+bindings = [
+    {name="used",ty="bool",value="$value"},
+    {name="game",ty="&mut Game<'_>",value="&mut *self"},
+    {name="attempt",ty="mod_api::InteractionAttempt",value="attempt"},
+]
+
+[[native.mixin]]
+id = "seiga-head-chisel-local"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::hand::Game::use_with_hand"
+selector = "self.use_item()"
+ordinal = 0
+require = 1
+helper = "src/mixins/chisel-local.rs"
+bindings = [
+    {name="used",ty="Result<Option<Hand>>",value="$value"},
+    {name="game",ty="&mut Game<'_>",value="&mut *self"},
+]
+
+[[native.mixin]]
+id = "passive-spell-levels"
+kind = "HEAD"
+target = "horizon_client::game::magic::Game::magic_player_pre"
+helper = "src/mixins/passive-sync.rs"
+bindings = [{name="game",ty="&mut Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "passive-spell-no-cast"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::magic::Game::magic_request"
+helper = "src/mixins/passive-request.rs"
+bindings = [{name="request",ty="&Request",value="&request"}]
+
+[[native.mixin]]
+id = "passive-spell-no-server-cast"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::magic::Game::magic_from_client"
+helper = "src/mixins/passive-remote-request.rs"
+bindings = [{name="bytes",ty="&[u8]",value="bytes"}]
+
+[[native.mixin]]
+id = "chisel-trail-tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_level_tick_post"
+helper = "src/mixins/chisel-tick.rs"
+bindings = [
+    { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+    { name = "level", ty = "mod_api::LevelRef", value = "level" },
+]
+
+[[native.mixin]]
+id = "broom-use-target"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::remote::interaction_prediction::Game::remote_use_entity"
+helper = "src/mixins/broom-use-target.rs"
+selector = "self.mob_hit()"
+require = 2
+ordinal = 1
+bindings = [
+    { name = "hit", ty = "Option<(usize, f64, [f64; 3])>", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.module]]
+id = "broom-manual"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_broom_manual"
+source = "src/mixins/broom-manual.rs"
+
+[[native.module]]
+id = "tooltip-data"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_tooltip_data"
+source = "src/mixins/tooltip-data.rs"
+
+[[native.mixin]]
+id = "item-tooltip-render-style"
+kind = "OVERWRITE"
+target = "horizon_client::game::stations::tooltip::Game::gather_tooltip_components"
+helper = "src/mixins/item-cost-tooltip.rs"
+bindings = [
+ {name="game",ty="&Game<'_>",value="&*self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+ {name="lines",ty="Vec<(horizon_client::text::Text, u32)>",value="lines"},
+ {name="images",ty="Vec<TooltipImage>",value="images"},
+ {name="width",ty="f32",value="width"},
+ {name="height",ty="f32",value="height"},
+]
+
+[[native.mixin]]
+id = "spell-tooltip"
+kind = "OVERWRITE"
+target = "horizon_client::game::magic::Game::draw_spell_tooltip"
+helper = "src/mixins/spell-tooltip.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+    { name = "spell", ty = "&Spell", value = "spell" },
+]
+
+[[native.mixin]]
+id = "character-hunger-icons"
+kind = "HEAD"
+target = "horizon_client::game::render_settings::Game::follow_frame"
+helper = "src/mixins/hunger-icons.rs"
+bindings = [{name = "game", ty = "&mut Game<'_>", value = "&mut *self"}]
+
+[[native.mixin]]
+id = "hide-magic-loading-label"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::magic::Game::draw_magic_page"
+selector = "!self.magic.ui.ready"
+ordinal = 0
+require = 1
+helper = "src/mixins/magic-loading.rs"
+bindings = [{name = "_loading", ty = "bool", value = "$value"}]
+
+[[native.mixin]]
+id = "quiet-starter-kit"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::transactions::Game::after_commit"
+helper = "src/mixins/starter-kit-sound.rs"
+bindings = [{ name = "after", ty = "&After", value = "&after" }]
+
+[[native.mixin]]
+id = "chisel-local-click-start"
+kind = "HEAD"
+target = "horizon_client::game::hand::Game::tick_local_hand"
+helper = "src/mixins/chisel-click-start.rs"
+
+[[native.mixin]]
+id = "chisel-local-click-end"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::Game::tick_world"
+selector = "window && self.right && self.use_delay == 0 && self.using.is_none() && self.screen == Screen::Playing && !self.dialog_open() && self.sleeping.is_none()"
+ordinal = 0
+require = 1
+helper = "src/mixins/chisel-click-end.rs"
+bindings = [{name="repeat",ty="bool",value="$value"}]
+
+[[native.module]]
+id = "rumia"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_rumia"
+source = "src/mixins/rumia.rs"
+
+[[native.module]]
+id = "point-item"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_point_item"
+source = "src/mixins/point-item.rs"
+
+[[native.mixin]]
+id = "rumia-diet"
+kind = "OVERWRITE"
+target = "horizon_client::game::consume::Game::finish_consuming"
+helper = "src/mixins/rumia-consume.rs"
+bindings = [
+ {name="game",ty="&mut Game<'_>",value="&mut *self"},
+ {name="info",ty="&ItemInfo",value="info"},
+ {name="consumable",ty="&ItemConsumable",value="consumable"},
+ {name="stack",ty="&ItemStack",value="stack"},
+]
+
+[[native.mixin]]
+id = "rumia-eat-sound"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::consume::Game::emit_consume"
+helper = "src/mixins/rumia-emission.rs"
+bindings = [
+ {name="game",ty="&mut Game<'_>",value="&mut *self"},
+ {name="consumable",ty="&ItemConsumable",value="consumable"},
+ {name="stack",ty="&ItemStack",value="stack"},
+ {name="count",ty="i32",value="count"},
+]
+
+[[native.mixin]]
+id = "rumia-night-vision"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::sculk::Game::night_vision_effect_intensity"
+helper = "src/mixins/rumia-vision.rs"
+bindings = [{name="game",ty="&Game<'_>",value="&*self"}]
+
+[[native.mixin]]
+id = "rumia-dawn"
+kind = "HEAD"
+target = "horizon_client::game::potions::Game::tick_mob_effects"
+helper = "src/mixins/rumia-dawn.rs"
+bindings = [{name="game",ty="&mut Game<'_>",value="&mut *self"}]
+
+
+[[native.mixin]]
+id = "rumia-night-swiftness"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::potions::Game::apply_effect_status"
+selector = "self.potions.effects.modifiers()"
+ordinal = 0
+require = 1
+helper = "src/mixins/rumia-speed.rs"
+bindings = [
+ {name="modifiers",ty="Vec<(&'static str, &'static str, f64, &'static str)>",value="$value"},
+ {name="game",ty="&Game<'_>",value="&*self"},
+]
+
+[[native.mixin]]
+id = "food-regeneration-thresholds"
+kind = "HEAD"
+target = "horizon_client::game::potions::Game::tick_mob_effects"
+helper = "src/mixins/food-regeneration.rs"
+bindings = [{name="game",ty="&mut Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "center-partial-capacity-rows"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_health_hud"
+helper = "src/mixins/capacity-hud.rs"
+bindings = [
+ {name="game",ty="&mut Game<'_>",value="&mut *self"},
+ {name="inputs",ty="&mod_api::client::hud_layout::HealthInputs",value="inputs"},
+ {name="width",ty="i32",value="wi"},
+ {name="height",ty="i32",value="hi"},
+ {name="result",ty="&mut Option<Vec<GuiDraw>>",value="&mut *draws"},
+]
+
+[[native.mixin]]
+id = "rumia-until-dawn-label"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::potions::Game::draw_inventory_effects"
+selector = "self.effect_panels(&space, &layout)"
+ordinal = 0
+require = 1
+helper = "src/mixins/rumia-duration.rs"
+bindings = [{ name = "panels", ty = "Vec<inventory_effects::EffectPanel<'_>>", value = "$value" }]
+
+[[native.mixin]]
+id = "soulbound-tooltip-last"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::stations::Game::build_stack_tooltip_lines"
+selector = "e.tooltip(stack.enchantments())"
+ordinal = 0
+require = 1
+helper = "src/mixins/tooltip-enchant-order.rs"
+bindings = [
+ {name="lines",ty="Vec<(String,bool)>",value="$value"},
+ {name="game",ty="&Game<'_>",value="&*self"},
+ {name="stack",ty="&ItemStack",value="stack"},
+]
+
+[[native.mixin]]
+id = "rumia-eat-raw-meat-at-full-hunger"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_can_eat"
+helper = "src/mixins/rumia-can-eat.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "stack", ty = "Option<&ItemStack>", value = "stack" },
+    { name = "can_eat", ty = "&mut Option<bool>", value = "&mut *can_eat" },
+]
+
+[[native.module]]
+id = "broom-rules"
+file = "crates/horizon-client/src/game/items/magic_brooms.rs"
+name = "broom_sdk_rules"
+source = "src/mixins/brooms/rules.rs"
+
+[[native.module]]
+id = "broom-runtime"
+file = "crates/horizon-client/src/game/items/magic_brooms.rs"
+name = "broom_sdk"
+source = "src/mixins/brooms/runtime.rs"
+
+[[native.mixin]]
+id = "broom-bench-block-use"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::magic_brooms::Game::use_broom_station"
+helper = "src/mixins/brooms/bench-block.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hit", ty = "&Hit", value = "hit" },
+]
+
+[[native.mixin]]
+id = "broom-bench-entity-use"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::magic_brooms::Game::interact_magic_broom"
+helper = "src/mixins/brooms/bench-entity.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "index", ty = "usize", value = "index" },
+]
+
+[[native.mixin]]
+id = "broom-hover-input"
+kind = "BEFORE_CALL"
+target = "horizon_client::game::mounts::Game::tick_mount_riding"
+selector = "self.magic_broom_passives"
+require = 1
+ordinal = 0
+helper = "src/mixins/brooms/hover-input.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "keys", ty = "Keys", value = "keys" },
+]
+
+[[native.mixin]]
+id = "broom-reset-hover-on-mount"
+kind = "HEAD"
+target = "horizon_client::game::boarding::Game::start_riding"
+helper = "src/mixins/brooms/mount.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "vehicle", ty = "u32", value = "vehicle" },
+]
+
+[[native.mixin]]
+id = "broom-tick-listener"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_entity_tick_listened"
+helper = "src/mixins/brooms/tick-listener.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "listened", ty = "&mut bool", value = "&mut *listened" },
+]
+
+[[native.mixin]]
+id = "broom-tick-pre"
+kind = "RETURN"
+target = "horizon_client::game::native_hooks::base::Game::native_entity_tick_pre"
+helper = "src/mixins/brooms/tick-pre.rs"
+bindings = [
+    { name = "_value", ty = "()", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "entity", ty = "u32", value = "entity" },
+    { name = "kind", ty = "&str", value = "kind" },
+    { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
+]
+
+[[native.mixin]]
+id = "broom-tick-post"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_entity_tick_post"
+helper = "src/mixins/brooms/tick-post.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "entity", ty = "u32", value = "entity" },
+    { name = "kind", ty = "&str", value = "kind" },
+]
+
+[[native.module]]
+id = "travel-food"
+file = "crates/horizon-client/src/game/world/server_travel.rs"
+name = "lunatic_travel_food"
+visibility = "pub(crate)"
+source = "src/mixins/travel-food.rs"
+
+[[native.mixin]]
+id = "capture-travel-food"
+kind = "RETURN"
+target = "horizon_client::game::server_travel::Game::server_player_travel_allowed"
+helper = "src/mixins/carry-travel-food.rs"
+bindings = [
+  {name="allowed",ty="bool",value="$value"},
+  {name="game",ty="&mut Game<'_>",value="&mut *self"},
+  {name="conn",ty="u32",value="conn"},
+]
+
+[[native.mixin]]
+id = "prepare-travel-food"
+kind = "HEAD"
+target = "horizon_client::game::lan_actions::guest_body::initialize"
+helper = "src/mixins/prepare-travel-food.rs"
+bindings = [{name="guest",ty="&mut horizon_client::lan::guest::Guest",value="&mut *guest"}]
+
+[[native.mixin]]
+id = "restore-travel-food"
+kind = "RETURN"
+target = "horizon_client::game::lan_actions::guest_body::initialize"
+helper = "src/mixins/restore-travel-food.rs"
+bindings = [
+  {name="initialized",ty="bool",value="$value"},
+  {name="guest",ty="&mut horizon_client::lan::guest::Guest",value="&mut *guest"},
+]
+
+[[native.mixin]]
+id = "chat-url-add-signed"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::remote::Game::signed_chat_line"
+selector = "self.ui.chat.add_signed"
+ordinal = 0
+require = 1
+argument = 1
+helper = "src/mixins/chat-url.rs"
+bindings = [{ name = "content", ty = "horizon_client::text::Text", value = "$value" }]
+
+[[native.mixin]]
+id = "chat-url-add"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::remote::Game::signed_chat_line"
+selector = "self.ui.chat.add"
+ordinal = 0
+require = 1
+argument = 1
+helper = "src/mixins/chat-url.rs"
+bindings = [{ name = "content", ty = "horizon_client::text::Text", value = "$value" }]
+
+[[native.mixin]]
+id = "mods-search-text-routing"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::agent::Game::agent_command"
+helper = "src/mixins/mods-search-text.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "self" },
+  { name = "words", ty = "&[&str]", value = "words" },
+  { name = "line", ty = "&str", value = "line" },
+]
+
+[[native.mixin]]
+id = "end-portal-visibility"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::submit_custom_geometry::Game::native_submit_custom_geometry"
+helper = "src/mixins/end-portal-view.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+  { name = "view", ty = "&mod_api::WorldRenderView", value = "view" },
+  { name = "draw", ty = "&mut horizon_client::world_geometry::WorldGeometry", value = "draw" },
+]
+
+[[native.mixin]]
+id = "skip-craft-result-split-feedback"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::menu_clicks::Game::split_click"
+helper = "src/mixins/craft-result-split-feedback.rs"
+bindings = [
+  { name = "ops", ty = "&[(Option<usize>, i32, horizon_client::menu::Input)]", value = "ops" },
+]
+
+[[native.mixin]]
+id = "chat-url-local-line"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::chat::Game::local_chat_line"
+selector = "self.ui.chat.add"
+ordinal = 0
+require = 1
+argument = 1
+helper = "src/mixins/chat-url.rs"
+bindings = [{ name = "content", ty = "horizon_client::text::Text", value = "$value" }]
+
+[[native.mixin]]
+id = "chat-url-local-player"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::chat::Game::add_local_player_chat"
+selector = "self.ui.chat.add"
+ordinal = 0
+require = 1
+argument = 1
+helper = "src/mixins/chat-url.rs"
+bindings = [{ name = "content", ty = "horizon_client::text::Text", value = "$value" }]
+
+[[native.mixin]]
+id = "mods-search-keyboard-text"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::options::Game::options_key"
+helper = "src/mixins/mods-search-keyboard.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "self" },
+  { name = "text", ty = "Option<&str>", value = "text" },
+]
+
+[[native.mixin]]
+id = "end-gateway-pearl-ticket"
+kind = "HEAD"
+target = "horizon_client::game::end::Game::keep_gateway_destinations"
+helper = "src/mixins/end-gateway-pearl-ticket.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "end-gateway-player-entry"
+kind = "RETURN"
+target = "horizon_client::game::end::Game::inside_end_portals"
+helper = "src/mixins/end-gateway-player-entry.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "position", ty = "Vec3", value = "position" },
+  { name = "height", ty = "f64", value = "height" },
+  { name = "found", ty = "(bool, Option<[i32; 3]>)", value = "$value" },
+]
+
+[[native.mixin]]
+id = "board-scaled-display-seat"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::seats::Game::board_seat"
+selector = "seat.player_seat()"
+ordinal = 0
+require = 1
+helper = "src/mixins/scaled-seat.rs"
+bindings = [
+    { name = "at", ty = "horizon_core::geometry::Vec3", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "tick-scaled-display-seat"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::seats::Game::tick_seat_riding"
+selector = "seat.player_seat()"
+ordinal = 0
+require = 1
+helper = "src/mixins/scaled-seat.rs"
+bindings = [
+    { name = "at", ty = "horizon_core::geometry::Vec3", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "tick-scaled-cushion"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::cushions::Game::tick_cushion_riding"
+selector = "c.seat()"
+ordinal = 0
+require = 1
+helper = "src/mixins/scaled-seat.rs"
+bindings = [
+    { name = "at", ty = "horizon_core::geometry::Vec3", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "predict-scaled-cushion"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::remote_vehicles::Game::remote_ride"
+selector = "c.seat()"
+ordinal = 0
+require = 1
+helper = "src/mixins/scaled-seat.rs"
+bindings = [
+    { name = "at", ty = "horizon_core::geometry::Vec3", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "scaled-guest-boarded"
+kind = "AFTER_CALL"
+selector = "host.hub.guests.update"
+require = 3
+result = "()"
+ordinal = 1
+target = "horizon_client::game::lan_vehicles::Game::guest_boarded"
+helper = "src/mixins/scaled-guest-boarded.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "conn", ty = "u32", value = "conn" },
+]
+
+[[native.mixin]]
+id = "scaled-guest-vehicle-tick"
+kind = "AFTER_CALL"
+selector = "host.hub.guests.update"
+require = 3
+result = "()"
+ordinal = 2
+target = "horizon_client::game::lan_vehicles::Game::guest_vehicle_tick"
+helper = "src/mixins/scaled-guest-vehicle-tick.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "conn", ty = "u32", value = "conn" },
+]
+
+[[native.mixin]]
+id = "keep-local-chat-links"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client_render::chat::Chat::add_lines"
+selector = "line.with_component_fields(fields)"
+ordinal = 0
+require = 1
+helper = "src/mixins/keep-local-chat-links.rs"
+bindings = [
+    { name = "line", ty = "Text", value = "$value" },
+    { name = "message", ty = "&Message", value = "message" },
+    { name = "font", ty = "&crate::font::Font", value = "font" },
+    { name = "content", ty = "&Text", value = "$local_ref:content:0" },
+    { name = "width", ty = "i32", value = "$local:width:0" },
+]
+
+[[native.mixin]]
+id = "keep-queued-screenshot"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::chat::Game::take_screenshot"
+helper = "src/mixins/keep-queued-screenshot.rs"
+bindings = [{ name = "game", ty = "&crate::game::Game<'_>", value = "&*self" }]
+
+[[native.module]]
+id = "magic-book-api"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_magic_book"
+source = "src/mixins/magic-book.rs"
+
+[[native.mixin]]
+id = "register-magic-book"
+kind = "HEAD"
+priority = 200
+target = "horizon_client::game::recipe_book::Game::draw_recipe_book"
+helper = "src/mixins/register-magic-book.rs"
+
+[[native.mixin]]
+id = "magic-book-page-arrow-magic_press-0"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::magic::Game::magic_press"
+selector = "inside"
+argument = 2
+ordinal = 0
+require = 2
+helper = "src/mixins/magic-book-page-arrow.rs"
+bindings = [{ name = "y", ty = "f32", value = "$value" }]
+
+[[native.mixin]]
+id = "magic-book-page-arrow-magic_press-1"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::magic::Game::magic_press"
+selector = "inside"
+argument = 2
+ordinal = 1
+require = 2
+helper = "src/mixins/magic-book-page-arrow.rs"
+bindings = [{ name = "y", ty = "f32", value = "$value" }]
+
+[[native.mixin]]
+id = "magic-book-page-arrow-draw_magic_page-2"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::magic::Game::draw_magic_page"
+selector = "batch.text"
+argument = 3
+ordinal = 2
+require = 5
+helper = "src/mixins/magic-book-page-arrow.rs"
+bindings = [{ name = "y", ty = "f32", value = "$value" }]
+
+[[native.mixin]]
+id = "magic-book-page-arrow-draw_magic_page-3"
+kind = "MODIFY_ARG"
+target = "horizon_client::game::magic::Game::draw_magic_page"
+selector = "batch.text"
+argument = 3
+ordinal = 3
+require = 5
+helper = "src/mixins/magic-book-page-arrow.rs"
+bindings = [{ name = "y", ty = "f32", value = "$value" }]
+
+[[native.module]]
+id = "spell-grant"
+file = "crates/horizon-client/src/game.rs"
+name = "lunatic_spell_grant"
+source = "src/mixins/spell-grant.rs"
+
+[[native.module]]
+id = "name-promotion"
+file = "crates/horizon-client/src/game/network/character_sync.rs"
+name = "lunatic_promotion"
+source = "src/mixins/promotion.rs"
+
+[[native.mixin]]
+id = "promote-command"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::native_server::Game::run_native_command"
+helper = "src/mixins/promote-command.rs"
+bindings = [
+ {name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},
+ {name="context",ty="&Context",value="&context"}
+]
+
+[[native.mixin]]
+id = "broom-seat-clearance"
+kind = "MODIFY_EXPRESSION_VALUE"
+target = "horizon_client::game::magic_brooms::Game::interact_magic_broom"
+selector = "self.broom_space(broom.position, 1.7)"
+ordinal = 0
+require = 1
+helper = "src/mixins/brooms/seat.rs"
+bindings = [
+    { name = "clear", ty = "bool", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "index", ty = "usize", value = "index" },
+]
+
+[[native.mixin]]
+id = "server-characters"
+kind = "HEAD"
+target = "horizon_client::game::character_sync::Game::tick_character_sync"
+helper = "src/mixins/characters.rs"
+bindings = [{ name = "game", ty = "&crate::game::Game<'_>", value = "&*self" }]
