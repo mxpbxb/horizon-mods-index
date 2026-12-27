@@ -63,23 +63,43 @@ fn tell(host: &mut dyn ServerHost, player: PlayerRef, held: Option<&(String, u32
     );
 }
 
-/// The chisel's menu for `player`, who holds it in their main hand.
-pub fn open(host: &mut dyn ServerHost, player: PlayerRef) -> bool {
+/// When each player's chisel menu last opened, to tell a menu their game shut at once.
+static OPENED_AT: LazyLock<Mutex<HashMap<u128, std::time::Instant>>> = LazyLock::new(Default::default);
+
+/// The chisel's menu for `player`, who holds it in their main hand; Err says which step refused.
+pub fn open(host: &mut dyn ServerHost, player: PlayerRef) -> Result<(), String> {
     let uuid = player.uuid();
-    let Some(menu) = host.menu_keys().into_iter().find(|key| key.id(host) == MENU) else { return false };
-    let Ok(Some(window)) = player.open_mod_menu(host, menu, Text::literal("Chisel"), Vec::new(), None, MenuReplace::CloseFirst) else {
-        return false;
+    let Some(menu) = host.menu_keys().into_iter().find(|key| key.id(host) == MENU) else {
+        return Err("the server has no chisel menu type".into());
     };
-    if player.back_mod_menu_slots(host, window, vec![MenuSlotPlace::HeldItem { hand: Hand::Main, slot: 0 }]).is_err() {
+    let window = match player.open_mod_menu(host, menu, Text::literal("Chisel"), Vec::new(), None, MenuReplace::CloseFirst) {
+        Ok(Some(window)) => window,
+        Ok(None) => return Err("another mod stopped the menu".into()),
+        Err(e) => return Err(format!("the server refused to open it ({e:?})")),
+    };
+    if let Err(e) = player.back_mod_menu_slots(host, window, vec![MenuSlotPlace::HeldItem { hand: Hand::Main, slot: 0 }]) {
         host.close_menu(uuid);
-        return false;
+        return Err(format!("the chisel's slot could not join the menu ({e:?})"));
     }
     let held = content(host, uuid);
     tell(host, player, held.as_ref());
     if let Ok(mut open) = OPEN.lock() {
         open.insert(uuid, (window, held));
     }
-    true
+    if let Ok(mut at) = OPENED_AT.lock() {
+        at.insert(uuid, std::time::Instant::now());
+    }
+    Ok(())
+}
+
+/// Whether the player's chisel menu closed within a moment of opening: their game had no screen
+/// for it, or shut it.
+pub fn shut_at_once(player: u128) -> bool {
+    OPENED_AT
+        .lock()
+        .ok()
+        .and_then(|mut at| at.remove(&player))
+        .is_some_and(|t| t.elapsed() < std::time::Duration::from_millis(400))
 }
 
 /// In each player's tick: the client hears what is in the slot whenever that changes.

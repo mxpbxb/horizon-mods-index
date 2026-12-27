@@ -25,6 +25,14 @@ categories = ["decoration"]
 tags = ["blocks", "building", "chisel", "decoration"]
 
 [[versions]]
+version = "0.9.5"
+published = "2026-12-27"
+game = "26.3"
+file = "block_variety_native-0.9.5.hmod"
+sha256 = "d5e8fc386626473c0ad84bfff54a23c564a9b3ef81f23053be3b956b0e89d274"
+changelog = "When the chisel's menu doesn't open, the chisel says in chat why."
+
+[[versions]]
 version = "0.9.4"
 published = "2026-12-23"
 game = "26.3"

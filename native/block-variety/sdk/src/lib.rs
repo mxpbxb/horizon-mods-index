@@ -58,8 +58,14 @@ fn fresh_click(player: u128) -> bool {
 
 /// Opens the chisel's menu for `player`, once for a quick run of clicks.
 fn open_chisel(host: &mut dyn ServerHost, player: PlayerRef) {
-    if fresh_click(player.uuid()) && chisel_menu::open(host, player) {
-        play(host, player, CLICK);
+    if !fresh_click(player.uuid()) {
+        return;
+    }
+    match chisel_menu::open(host, player) {
+        Ok(()) => play(host, player, CLICK),
+        Err(why) => {
+            let _ = player.tell(host, Text::literal(&format!("§cChisel: its menu didn't open: {why}")));
+        }
     }
 }
 
@@ -351,8 +357,15 @@ impl Hooks for Mod {
         }
     }
 
-    fn menu_closed(&self, _: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
+    fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
+        let ours = chisel_menu::is_open(event.uuid);
         chisel_menu::closed(event.uuid);
+        if ours
+            && chisel_menu::shut_at_once(event.uuid)
+            && let Some(player) = host.player(event.uuid)
+        {
+            let _ = player.tell(host, Text::literal("§cChisel: your game closed its menu as it opened (no screen for it)"));
+        }
     }
 
     fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
