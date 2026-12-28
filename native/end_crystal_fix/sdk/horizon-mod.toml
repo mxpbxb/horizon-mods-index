@@ -1,0 +1,28 @@
+id = "end_crystal_fix"
+name = "End Crystal Fix"
+version = "0.1.0"
+description = "Persist spike crystal resets and repair stranded dragon respawn beams."
+authors = ["eltanschauung"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+license = "MIT"
+
+[native]
+game = "26.3"
+horizon = "1db5e591ac6d5dad91bd32cc7050ce58fddbaa31"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.mixin]]
+id = "save-spikes"
+kind = "HEAD"
+target = "horizon_client::game::dragon::Game::reset_spike_crystals"
+helper = "src/save.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "restore-spikes"
+kind = "HEAD"
+target = "horizon_client::game::dragon::Game::tick_fight"
+helper = "src/restore.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]

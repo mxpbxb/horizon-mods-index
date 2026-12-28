@@ -1,6 +1,6 @@
 id = "character_recipes"
 name = "Character Recipes"
-version = "0.1.2"
+version = "0.1.3"
 description = "Lunatic characters get their own, cheaper recipes: Nitori for all of Kappa Tech, Alice for her dolls. One JSON set per character."
 authors = ["mxpbxb"]
 license = "MIT"
@@ -39,9 +39,8 @@ target = "horizon_client::game::lan_crafting::Game::lan_tables_tick"
 helper = "src/mixins/guest_tables.rs"
 bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
 
-[[native.mixin]]
-id = "character-recipes-order"
-kind = "HEAD"
-target = "horizon_client::game::character_sync::Game::tick_character_sync"
-helper = "src/mixins/order.rs"
-bindings = [{ name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" }]
+[[native.module]]
+id = "character-discounts"
+file = "crates/horizon-client/src/game.rs"
+name = "character_discounts"
+source = "src/mixins/lookup.rs"

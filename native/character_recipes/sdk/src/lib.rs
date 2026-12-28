@@ -1,12 +1,5 @@
-//! Character Recipes: Lunatic characters get their own, cheaper recipes.
-//!
-//! Each set in `sets/` (one JSON file per character) is turned by `tools/gen.py` into ordinary
-//! crafting recipes, `character_recipes:<set>/<name>`, and into [`sets::SETS`] and [`sets::MADE`].
-//! The game makes the first recipe that matches a grid; the hooks in `src/mixins` make the grid's
-//! recipe for whoever is crafting instead: one of their own set's when one matches, and never one
-//! of another set's ([`mine`]). The same grid as a recipe a set replaces makes the set's version
-//! for its character and the plain one for everyone else.
-
+//! Discounts are evaluated privately for the acting Lunatic character.
+pub mod discounts;
 use mod_api::*;
 
 pub mod sets;
@@ -71,37 +64,6 @@ pub fn sets_for(character: Option<&str>, race: &str) -> Vec<&'static str> {
 pub fn cheaper_for(original: &str, character: Option<&str>, race: &str) -> Option<&'static Made> {
     let mine = sets_for(character, race);
     sets::MADE.iter().find(|m| m.original == original && mine.contains(&m.set))
-}
-
-/// Where a recipe goes in the game's crafting list for someone: their own set's first, the plain
-/// ones next, other sets' last. The game makes the first recipe that matches a grid, so in this
-/// order every grid (a mod's menu too, such as Kappa Tech's terminal) makes theirs.
-pub fn rank(recipe: &str, character: Option<&str>, race: &str) -> u8 {
-    if !is_set_recipe(recipe) {
-        1
-    } else if mine(recipe, character, race) {
-        0
-    } else {
-        2
-    }
-}
-
-type Order = (usize, usize, Option<String>, String);
-static ORDERED: std::sync::Mutex<Option<Order>> = std::sync::Mutex::new(None);
-
-/// Whether the list at `ptr` with `len` recipes still needs sorting for this character: not when
-/// it was last sorted for them and is the same list (a reload makes a new one).
-pub fn needs_order(ptr: usize, len: usize, character: Option<&str>, race: &str) -> bool {
-    ORDERED.lock().map_or(true, |o| {
-        o.as_ref().is_none_or(|(p, l, c, r)| *p != ptr || *l != len || c.as_deref() != character || r != race)
-    })
-}
-
-/// The list at `ptr` with `len` recipes is now in this character's order.
-pub fn ordered(ptr: usize, len: usize, character: Option<&str>, race: &str) {
-    if let Ok(mut o) = ORDERED.lock() {
-        *o = Some((ptr, len, character.map(str::to_owned), race.to_owned()));
-    }
 }
 
 /// What an ingredient is worth, in iron nuggets' worth of materials (a ninth of an ingot). Items
@@ -245,22 +207,4 @@ mod tests {
         }
     }
 
-    #[test]
-    fn the_list_puts_my_set_first_and_other_sets_last() {
-        let nitori = Some("lunatic:kawashiro_nitori");
-        let mut list = vec![
-            "character_recipes:alice_margatroid/doll_core",
-            "kappa_tech:kappa_alloy",
-            "character_recipes:kawashiro_nitori/kappa_alloy",
-            "minecraft:stick",
-        ];
-        list.sort_by_key(|id| rank(id, nitori, ""));
-        assert_eq!(list, ["character_recipes:kawashiro_nitori/kappa_alloy", "kappa_tech:kappa_alloy", "minecraft:stick", "character_recipes:alice_margatroid/doll_core"]);
-        assert_eq!(rank("character_recipes:kawashiro_nitori/kappa_alloy", None, ""), 2);
-        assert!(needs_order(1, 4, nitori, ""));
-        ordered(1, 4, nitori, "");
-        assert!(!needs_order(1, 4, nitori, ""));
-        assert!(needs_order(2, 4, nitori, ""));
-        assert!(needs_order(1, 4, None, ""));
-    }
 }

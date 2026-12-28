@@ -4,7 +4,7 @@ use crate::{Made, Set};
 
 pub const SETS: &[Set] = &[
     Set { name: "alice_margatroid", characters: &["lunatic:alice_margatroid"], races: &[] },
-    Set { name: "kawashiro_nitori", characters: &["lunatic:kawashiro_nitori"], races: &[] },
+    Set { name: "kawashiro_nitori", characters: &["lunatic:kawashiro_nitori"], races: &["kappa"] },
 ];
 
 pub const MADE: &[Made] = &[
