@@ -56,15 +56,28 @@ fn fresh_click(player: u128) -> bool {
     fresh
 }
 
-/// Opens the chisel's menu for `player`, once for a quick run of clicks.
-fn open_chisel(host: &mut dyn ServerHost, player: PlayerRef) {
-    if !fresh_click(player.uuid()) {
-        return;
+/// Asks for the chisel's menu for `player`, once for a quick run of clicks. It opens in their
+/// level's tick (`open_asked`): a click runs with the player's own state in place, and the game
+/// backs no menu's slots then.
+fn open_chisel(player: PlayerRef) {
+    if fresh_click(player.uuid()) {
+        chisel_menu::ask(player.uuid());
     }
-    match chisel_menu::open(host, player) {
-        Ok(()) => play(host, player, CLICK),
-        Err(why) => {
-            let _ = player.tell(host, Text::literal(&format!("§cChisel: its menu didn't open: {why}")));
+}
+
+/// Opens the menus asked for by the players of the level that just ticked.
+fn open_asked(host: &mut dyn ServerHost) {
+    for uuid in chisel_menu::take_asked() {
+        let Some(player) = host.player(uuid) else { continue };
+        if player.level(host).is_none_or(|level| level.dimension_id() != host.dimension()) {
+            chisel_menu::ask(uuid);
+            continue;
+        }
+        match chisel_menu::open(host, player) {
+            Ok(()) => play(host, player, CLICK),
+            Err(why) => {
+                let _ = player.tell(host, Text::literal(&format!("§cChisel: its menu didn't open: {why}")));
+            }
         }
     }
 }
@@ -81,7 +94,7 @@ impl ItemPart for ChiselPart {
         if event.hand == Hand::Main
             && let Some(player) = host.player(event.player)
         {
-            open_chisel(host, player);
+            open_chisel(player);
         }
         Some(InteractionResult::SuccessServer)
     }
@@ -313,7 +326,7 @@ impl Hooks for Mod {
         }
         // The chisel in the main hand always opens its menu, whatever block it is used on.
         if click.hand == Hand::Main && click.stack.is_some_and(|stack| stack.item().id(host) == CHISEL) {
-            open_chisel(host, player);
+            open_chisel(player);
             *event.cancellation_result = InteractionResult::SuccessServer;
             return Flow::Cancel;
         }
@@ -350,11 +363,16 @@ impl Hooks for Mod {
         }
     }
 
-    /// The client hears what is in the chisel's slot as it changes.
-    fn player_tick_post(&self, host: HostSide, event: &mut PlayerTickPostEvent) {
+    /// The chisel menus asked for open, and the clients hear what is in the slot as it changes.
+    fn level_tick_post(&self, host: HostSide, _: &mut LevelTickPostEvent) {
         if let HostSide::Server(host) = host {
-            chisel_menu::watch(host, event.player);
+            open_asked(host);
+            chisel_menu::watch_all(host);
         }
+    }
+
+    fn player_logged_out(&self, _: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        chisel_menu::closed(event.player);
     }
 
     fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
